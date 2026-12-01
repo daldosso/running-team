@@ -29,6 +29,13 @@
       "when": 1796126400000,
       "tag": "0011_audit_logs",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796126401000,
+      "tag": "0012_audit_login_identity_and_geo",
+      "breakpoints": true
     }
   ]
 }

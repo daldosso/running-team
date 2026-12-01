@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { organizationMembers, organizations, users } from "@/lib/db/schema";
+import { auditLogs, organizationMembers, organizations, users } from "@/lib/db/schema";
 import { createSessionCookie } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -126,6 +126,41 @@ export async function GET(request: Request) {
     orgId: user.organizationId,
     role: user.role,
   });
+
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const geoHeader = (...names: string[]) => {
+    for (const headerName of names) {
+      const value = request.headers.get(headerName)?.trim();
+      if (!value) continue;
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return value;
+      }
+    }
+    return null;
+  };
+  try {
+    await db.insert(auditLogs).values({
+      userId: user.id,
+      organizationId: user.organizationId,
+      username: user.email,
+      method: "GET",
+      path: "/api/auth/google/callback",
+      ipAddress: forwardedFor?.split(",")[0]?.trim()
+        || request.headers.get("x-real-ip")
+        || null,
+      city: geoHeader("x-vercel-ip-city", "cf-ipcity"),
+      region: geoHeader("x-vercel-ip-country-region", "cf-region"),
+      country: geoHeader("x-vercel-ip-country", "cf-ipcountry"),
+      latitude: geoHeader("x-vercel-ip-latitude", "cf-iplatitude"),
+      longitude: geoHeader("x-vercel-ip-longitude", "cf-iplongitude"),
+      userAgent: request.headers.get("user-agent"),
+      result: "success",
+    });
+  } catch (error) {
+    console.error("Impossibile registrare il login Google nel log audit", error);
+  }
 
   // compat org-context legacy cookie
   cookieStore.set("running-team-org-id", user.organizationId, {

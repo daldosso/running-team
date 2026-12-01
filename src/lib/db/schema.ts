@@ -83,10 +83,17 @@ export const auditLogs = pgTable(
     organizationId: uuid("organization_id").references(() => organizations.id, {
       onDelete: "set null",
     }),
+    username: text("username"),
     method: text("method").notNull(),
     path: text("path").notNull(),
     ipAddress: text("ip_address"),
+    city: text("city"),
+    region: text("region"),
+    country: text("country"),
+    latitude: text("latitude"),
+    longitude: text("longitude"),
     userAgent: text("user_agent"),
+    result: text("result"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

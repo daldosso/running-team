@@ -68,7 +68,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  await logRequest(req);
+  if (pathname !== "/api/auth/login") await logRequest(req);
 
   // Public routes
   if (
