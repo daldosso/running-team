@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { db } from "@/lib/db";
+import { auditLogs } from "@/lib/db/schema";
 
 const SESSION_COOKIE = "running-team-session";
 
@@ -23,8 +25,50 @@ async function hasValidSession(req: NextRequest) {
   }
 }
 
+async function logRequest(req: NextRequest) {
+  const token = req.cookies.get(SESSION_COOKIE)?.value;
+  let userId: string | null = null;
+  let organizationId: string | null = null;
+  const secret = getSecret();
+  if (token && secret) {
+    try {
+      const { payload } = await jwtVerify(token, secret);
+      if (typeof payload.userId === "string") userId = payload.userId;
+      if (typeof payload.orgId === "string") organizationId = payload.orgId;
+    } catch {
+      // Le richieste con cookie assente o non valido restano registrabili come anonime.
+    }
+  }
+
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  const ipAddress = forwardedFor?.split(",")[0]?.trim()
+    || req.headers.get("x-real-ip")
+    || null;
+
+  try {
+    await db.insert(auditLogs).values({
+      userId,
+      organizationId,
+      method: req.method,
+      path: req.nextUrl.pathname,
+      ipAddress,
+      userAgent: req.headers.get("user-agent"),
+    });
+  } catch (error) {
+    // Un guasto al log non deve rendere indisponibile l'applicazione.
+    console.error("Impossibile registrare la richiesta nel log audit", error);
+  }
+}
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // Assets statici esclusi dal registro per evitare rumore.
+  if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/i)) {
+    return NextResponse.next();
+  }
+
+  await logRequest(req);
 
   // Public routes
   if (
@@ -38,11 +82,6 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith("/public") ||
     pathname === "/favicon.ico"
   ) {
-    return NextResponse.next();
-  }
-
-  // Allow public assets in root (e.g. /running-team-logo.png)
-  if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/i)) {
     return NextResponse.next();
   }
 

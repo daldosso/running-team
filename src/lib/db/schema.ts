@@ -74,6 +74,30 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
   usedAt: timestamp("used_at", { withTimezone: true }),
 });
 
+// Registro delle richieste applicative, senza query string o payload.
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    organizationId: uuid("organization_id").references(() => organizations.id, {
+      onDelete: "set null",
+    }),
+    method: text("method").notNull(),
+    path: text("path").notNull(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("audit_logs_created_at_idx").on(table.createdAt),
+    index("audit_logs_user_created_at_idx").on(table.userId, table.createdAt),
+    index("audit_logs_org_created_at_idx").on(table.organizationId, table.createdAt),
+  ]
+);
+
 // Membership utente ↔ organizzazione (multi-tenant vero)
 export const organizationMembers = pgTable(
   "organization_members",
@@ -424,3 +448,5 @@ export type NewEventParticipant = typeof eventParticipants.$inferInsert;
 
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type NewPasswordResetToken = typeof passwordResetTokens.$inferInsert;
+export type AuditLog = typeof auditLogs.$inferSelect;
+export type NewAuditLog = typeof auditLogs.$inferInsert;
