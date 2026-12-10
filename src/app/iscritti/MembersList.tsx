@@ -186,6 +186,7 @@ export function MembersList({
     tagliaCanottaPulsarOptions: string[];
     tagliaFelpaSolarOptions: string[];
     tagliaFelpaPulsarOptions: string[];
+    tagliaBorealisOptions: string[];
   };
   initialColumnOrder?: number[];
   initialColumnWidths?: number[];
@@ -1227,6 +1228,11 @@ export function MembersList({
                               (fd.get("tagliaFelpaSolar") as string) || undefined,
                             tagliaFelpaPulsar:
                               (fd.get("tagliaFelpaPulsar") as string) || undefined,
+                            tagliaTshirtBorealis: (fd.get("tagliaTshirtBorealis") as string) || undefined,
+                            tagliaCanottaBorealis: (fd.get("tagliaCanottaBorealis") as string) || undefined,
+                            tagliaLongSlaveBorealis: (fd.get("tagliaLongSlaveBorealis") as string) || undefined,
+                            manicottiBorealis: (fd.get("manicottiBorealis") as string) || undefined,
+                            fasciaBorealis: (fd.get("fasciaBorealis") as string) || undefined,
                             notes: (fd.get("notes") as string) || undefined,
                               });
                               setEditingId(null);
@@ -1700,6 +1706,22 @@ export function MembersList({
                                         ))}
                                       </select>
                                     </div>
+                                    {[ ["tagliaTshirtBorealis", "T-shirt BOREALIS", m.tagliaTshirtBorealis], ["tagliaCanottaBorealis", "Canotta BOREALIS", m.tagliaCanottaBorealis], ["tagliaLongSlaveBorealis", "Long Slave BOREALIS", m.tagliaLongSlaveBorealis] ].map(([name, label, value]) => (
+                                      <div key={name as string}>
+                                        <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-300">{label}</label>
+                                        <select name={name as string} defaultValue={(value as string | null) ?? ""} className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white">
+                                          <option value="">— Seleziona —</option>{memberOptions?.tagliaBorealisOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                                        </select>
+                                      </div>
+                                    ))}
+                                    {[ ["manicottiBorealis", "Manicotti BOREALIS", m.manicottiBorealis], ["fasciaBorealis", "Fascia BOREALIS", m.fasciaBorealis] ].map(([name, label, value]) => (
+                                      <div key={name as string}>
+                                        <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-300">{label}</label>
+                                        <select name={name as string} defaultValue={(value as string | null) ?? ""} className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white">
+                                          <option value="">— Seleziona —</option><option value="SI">SI</option><option value="NO">NO</option>
+                                        </select>
+                                      </div>
+                                    ))}
                                   </div>
                                 </div>
                                 <div>

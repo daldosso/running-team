@@ -19,6 +19,7 @@ export async function getMemberOptions() {
     tagliaCanottaPulsarOptions: [],
     tagliaFelpaSolarOptions: [],
     tagliaFelpaPulsarOptions: [],
+    tagliaBorealisOptions: [],
   };
 
   const membersList = await db
@@ -34,6 +35,9 @@ export async function getMemberOptions() {
       tagliaCanottaPulsar: members.tagliaCanottaPulsar,
       tagliaFelpaSolar: members.tagliaFelpaSolar,
       tagliaFelpaPulsar: members.tagliaFelpaPulsar,
+      tagliaTshirtBorealis: members.tagliaTshirtBorealis,
+      tagliaCanottaBorealis: members.tagliaCanottaBorealis,
+      tagliaLongSlaveBorealis: members.tagliaLongSlaveBorealis,
     })
     .from(members)
     .where(eq(members.organizationId, orgId));
@@ -70,5 +74,6 @@ export async function getMemberOptions() {
     tagliaCanottaPulsarOptions: mergeDefaultSizes(uniqueSet(membersList.map((m) => m.tagliaCanottaPulsar))),
     tagliaFelpaSolarOptions: mergeDefaultSizes(uniqueSet(membersList.map((m) => m.tagliaFelpaSolar))),
     tagliaFelpaPulsarOptions: mergeDefaultSizes(uniqueSet(membersList.map((m) => m.tagliaFelpaPulsar))),
+    tagliaBorealisOptions: ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "XXXXL"],
   };
 }

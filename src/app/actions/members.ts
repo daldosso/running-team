@@ -36,6 +36,11 @@ export type MemberFormData = {
   tagliaCanottaPulsar?: string;
   tagliaFelpaSolar?: string;
   tagliaFelpaPulsar?: string;
+  tagliaTshirtBorealis?: string;
+  tagliaCanottaBorealis?: string;
+  tagliaLongSlaveBorealis?: string;
+  manicottiBorealis?: string;
+  fasciaBorealis?: string;
   notes?: string;
 };
 
@@ -128,6 +133,11 @@ export async function createMember(formData: MemberFormData) {
     tagliaCanottaPulsar: normalizeOptional(formData.tagliaCanottaPulsar) ?? null,
     tagliaFelpaSolar: normalizeOptional(formData.tagliaFelpaSolar) ?? null,
     tagliaFelpaPulsar: normalizeOptional(formData.tagliaFelpaPulsar) ?? null,
+    tagliaTshirtBorealis: normalizeOptional(formData.tagliaTshirtBorealis) ?? null,
+    tagliaCanottaBorealis: normalizeOptional(formData.tagliaCanottaBorealis) ?? null,
+    tagliaLongSlaveBorealis: normalizeOptional(formData.tagliaLongSlaveBorealis) ?? null,
+    manicottiBorealis: normalizeOptional(formData.manicottiBorealis) ?? null,
+    fasciaBorealis: normalizeOptional(formData.fasciaBorealis) ?? null,
     notes: normalizeOptional(formData.notes) ?? null,
   });
   revalidatePath("/");
@@ -194,6 +204,16 @@ export async function updateMember(id: string, formData: MemberFormData) {
         normalizeOptional(formData.tagliaFelpaSolar) ?? current.tagliaFelpaSolar,
       tagliaFelpaPulsar:
         normalizeOptional(formData.tagliaFelpaPulsar) ?? current.tagliaFelpaPulsar,
+      tagliaTshirtBorealis:
+        normalizeOptional(formData.tagliaTshirtBorealis) ?? current.tagliaTshirtBorealis,
+      tagliaCanottaBorealis:
+        normalizeOptional(formData.tagliaCanottaBorealis) ?? current.tagliaCanottaBorealis,
+      tagliaLongSlaveBorealis:
+        normalizeOptional(formData.tagliaLongSlaveBorealis) ?? current.tagliaLongSlaveBorealis,
+      manicottiBorealis:
+        normalizeOptional(formData.manicottiBorealis) ?? current.manicottiBorealis,
+      fasciaBorealis:
+        normalizeOptional(formData.fasciaBorealis) ?? current.fasciaBorealis,
       notes: normalizeOptional(formData.notes) ?? current.notes,
       updatedAt: new Date(),
     })

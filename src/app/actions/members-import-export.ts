@@ -68,6 +68,11 @@ export async function exportMembersAsCSV() {
     "Taglia Canotta Pulsar",
     "Taglia Felpa Solar",
     "Taglia Felpa Pulsar",
+    "T-shirt BOREALIS",
+    "Canotta BOREALIS",
+    "Long Slave BOREALIS",
+    "Manicotti BOREALIS",
+    "Fascia BOREALIS",
     "Luogo Nascita",
     "Data Nascita",
     "Note",
@@ -98,6 +103,11 @@ export async function exportMembersAsCSV() {
     escapeCSV(m.tagliaCanottaPulsar),
     escapeCSV(m.tagliaFelpaSolar),
     escapeCSV(m.tagliaFelpaPulsar),
+    escapeCSV(m.tagliaTshirtBorealis),
+    escapeCSV(m.tagliaCanottaBorealis),
+    escapeCSV(m.tagliaLongSlaveBorealis),
+    escapeCSV(m.manicottiBorealis),
+    escapeCSV(m.fasciaBorealis),
     escapeCSV(m.luogoNascita),
     escapeCSV(m.birthDate),
     escapeCSV(m.notes),
@@ -294,6 +304,11 @@ export async function importMembersFromCSV(csvContent: string) {
   const tagliaCanottaPulsarIndex = findHeaderIndex(["taglia canotta pulsar", "canotta pulsar"]);
   const tagliaFelpaSolarIndex = findHeaderIndex(["taglia felpa solar", "felpa solar"]);
   const tagliaFelpaPulsarIndex = findHeaderIndex(["taglia felpa pulsar", "felpa pulsar"]);
+  const tagliaTshirtBorealisIndex = findHeaderIndex(["t shirt borealis", "tshirt borealis"]);
+  const tagliaCanottaBorealisIndex = findHeaderIndex(["canotta borealis"]);
+  const tagliaLongSlaveBorealisIndex = findHeaderIndex(["long slave borealis"]);
+  const manicottiBorealisIndex = findHeaderIndex(["manicotti borealis"]);
+  const fasciaBorealisIndex = findHeaderIndex(["fascia borealis"]);
 
   const imported = [];
   const updated = [];
@@ -372,6 +387,11 @@ export async function importMembersFromCSV(csvContent: string) {
         tagliaCanottaPulsar: getField(tagliaCanottaPulsarIndex) ?? null,
         tagliaFelpaSolar: getField(tagliaFelpaSolarIndex) ?? null,
         tagliaFelpaPulsar: getField(tagliaFelpaPulsarIndex) ?? null,
+        tagliaTshirtBorealis: getField(tagliaTshirtBorealisIndex) ?? null,
+        tagliaCanottaBorealis: getField(tagliaCanottaBorealisIndex) ?? null,
+        tagliaLongSlaveBorealis: getField(tagliaLongSlaveBorealisIndex) ?? null,
+        manicottiBorealis: getField(manicottiBorealisIndex) ?? null,
+        fasciaBorealis: getField(fasciaBorealisIndex) ?? null,
         notes: getField(notesIndex) ?? null,
       };
 
@@ -414,6 +434,11 @@ export async function importMembersFromCSV(csvContent: string) {
               nextValues.tagliaFelpaSolar ?? existingMember.tagliaFelpaSolar,
             tagliaFelpaPulsar:
               nextValues.tagliaFelpaPulsar ?? existingMember.tagliaFelpaPulsar,
+            tagliaTshirtBorealis: nextValues.tagliaTshirtBorealis ?? existingMember.tagliaTshirtBorealis,
+            tagliaCanottaBorealis: nextValues.tagliaCanottaBorealis ?? existingMember.tagliaCanottaBorealis,
+            tagliaLongSlaveBorealis: nextValues.tagliaLongSlaveBorealis ?? existingMember.tagliaLongSlaveBorealis,
+            manicottiBorealis: nextValues.manicottiBorealis ?? existingMember.manicottiBorealis,
+            fasciaBorealis: nextValues.fasciaBorealis ?? existingMember.fasciaBorealis,
             notes: nextValues.notes ?? existingMember.notes,
             updatedAt: new Date(),
           })

@@ -231,6 +231,11 @@ export const members = pgTable(
     tagliaCanottaPulsar: text("taglia_canotta_pulsar"),
     tagliaFelpaSolar: text("taglia_felpa_solar"),
     tagliaFelpaPulsar: text("taglia_felpa_pulsar"),
+    tagliaTshirtBorealis: text("taglia_tshirt_borealis"),
+    tagliaCanottaBorealis: text("taglia_canotta_borealis"),
+    tagliaLongSlaveBorealis: text("taglia_long_slave_borealis"),
+    manicottiBorealis: text("manicotti_borealis"),
+    fasciaBorealis: text("fascia_borealis"),
     notes: text("notes"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()

@@ -15,6 +15,7 @@ type MemberOptions = {
   tagliaCanottaPulsarOptions: string[];
   tagliaFelpaSolarOptions: string[];
   tagliaFelpaPulsarOptions: string[];
+  tagliaBorealisOptions: string[];
 };
 
 export function MemberForm({
@@ -74,6 +75,11 @@ export function MemberForm({
               tagliaCanottaPulsar: (fd.get("tagliaCanottaPulsar") as string) || undefined,
               tagliaFelpaSolar: (fd.get("tagliaFelpaSolar") as string) || undefined,
               tagliaFelpaPulsar: (fd.get("tagliaFelpaPulsar") as string) || undefined,
+              tagliaTshirtBorealis: (fd.get("tagliaTshirtBorealis") as string) || undefined,
+              tagliaCanottaBorealis: (fd.get("tagliaCanottaBorealis") as string) || undefined,
+              tagliaLongSlaveBorealis: (fd.get("tagliaLongSlaveBorealis") as string) || undefined,
+              manicottiBorealis: (fd.get("manicottiBorealis") as string) || undefined,
+              fasciaBorealis: (fd.get("fasciaBorealis") as string) || undefined,
               notes: (fd.get("notes") as string) || undefined,
             });
             setOpen(false);
@@ -440,6 +446,23 @@ export function MemberForm({
                   ))}
                 </select>
               </div>
+              {[ ["tagliaTshirtBorealis", "T-shirt BOREALIS"], ["tagliaCanottaBorealis", "Canotta BOREALIS"], ["tagliaLongSlaveBorealis", "Long Slave BOREALIS"] ].map(([name, label]) => (
+                <div key={name}>
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-300">{label}</label>
+                  <select name={name} className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white">
+                    <option value="">— Seleziona —</option>
+                    {memberOptions?.tagliaBorealisOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                  </select>
+                </div>
+              ))}
+              {[ ["manicottiBorealis", "Manicotti BOREALIS"], ["fasciaBorealis", "Fascia BOREALIS"] ].map(([name, label]) => (
+                <div key={name}>
+                  <label className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-300">{label}</label>
+                  <select name={name} className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white">
+                    <option value="">— Seleziona —</option><option value="SI">SI</option><option value="NO">NO</option>
+                  </select>
+                </div>
+              ))}
             </div>
           </div>
           <div className="mt-4">
