@@ -72,6 +72,7 @@ export async function middleware(req: NextRequest) {
 
   // Public routes
   if (
+    pathname === "/" ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/forgot-password") ||
     pathname.startsWith("/reset-password") ||

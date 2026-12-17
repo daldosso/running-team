@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { members, payments } from "@/lib/db/schema";
 import { and, eq, gte, sql } from "drizzle-orm";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,8 @@ export default async function HomePage() {
   if (session?.role === "runner") {
     redirect("/gare");
   }
+
+  if (!session) return <LandingPage />;
 
   const orgId = await getOrganizationId();
 
@@ -246,5 +249,58 @@ export default async function HomePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+function LandingPage() {
+  const features = [
+    { number: "01", title: "Una squadra, finalmente in ordine", text: "Anagrafica iscritti, rinnovi e informazioni sempre aggiornate. Tutto quello che serve al direttivo, in un unico posto.", icon: "↗" },
+    { number: "02", title: "Gare senza messaggi infiniti", text: "Pubblica le gare, raccogli le adesioni e coordina i passaggi in auto. La logistica diventa parte della corsa.", icon: "⌁" },
+    { number: "03", title: "Pagamenti sotto controllo", text: "Tieni traccia delle quote e dei pagamenti con una panoramica chiara, senza fogli sparsi o conti da ricostruire.", icon: "€" },
+    { number: "04", title: "La vita del team, condivisa", text: "Eventi, comunicazioni e foto: un punto di riferimento semplice per chi corre e per chi organizza.", icon: "✳" },
+  ];
+
+  return (
+    <main className="rt-landing">
+      <header className="rt-header">
+        <Link href="/" className="rt-brand" aria-label="Running Team home">
+          <Image src="/running-team-logo.png" alt="Running Team" width={164} height={164} priority />
+          <span>RUNNING<span>TEAM</span></span>
+        </Link>
+        <nav aria-label="Navigazione principale">
+          <a href="#prodotto">Il prodotto</a><a href="#vantaggi">Perché funziona</a>
+          <Link className="rt-login" href="/login">Accedi <span>↗</span></Link>
+        </nav>
+      </header>
+
+      <section className="rt-hero">
+        <div className="rt-hero-copy">
+          <div className="rt-eyebrow"><span /> IL TUO TEAM, IN MOVIMENTO</div>
+          <h1>Meno gestione.<br /><em>Più corsa.</em></h1>
+          <p>La piattaforma pensata per le squadre di running: iscritti, gare, pagamenti e vita di squadra, finalmente tutti al passo.</p>
+          <div className="rt-actions"><a className="rt-primary" href="#prodotto">Scopri cosa puoi fare <span>↓</span></a><Link className="rt-secondary" href="/login">Accedi al tuo team <span>↗</span></Link></div>
+          <div className="rt-proof"><div className="rt-proof-mark">RT</div><span>Un solo spazio per tutto quello<br />che tiene unita la squadra.</span></div>
+        </div>
+        <div className="rt-hero-art" aria-label="Logo Running Team">
+          <div className="rt-orbit rt-orbit-one" /><div className="rt-orbit rt-orbit-two" />
+          <div className="rt-art-glow" />
+          <Image src="/running-team-logo.png" alt="Runner stilizzato del logo Running Team" width={720} height={720} priority className="rt-main-logo" />
+          <div className="rt-float rt-float-top"><span>↗</span> LA SQUADRA<br /><b>VA PIÙ FORTE</b></div>
+          <div className="rt-float rt-float-bottom"><i /> TUTTO IL TEAM. UN SOLO PASSO.</div>
+          <div className="rt-vertical">BUILT FOR RUNNING TEAMS</div>
+        </div>
+        <div className="rt-scroll">SCOPRI IL PRODOTTO <span>↓</span></div>
+      </section>
+
+      <section className="rt-strip" aria-label="Funzionalità"><span>ISCRITTI</span><i /> <span>GARE</span><i /> <span>PAGAMENTI</span><i /> <span>EVENTI</span><i /> <span>FOTO</span></section>
+
+      <section className="rt-product" id="prodotto">
+        <div className="rt-section-heading"><div><div className="rt-eyebrow"><span /> IL GESTIONALE CHE CORRE CON TE</div><h2>La squadra corre.<br /><em>Tu tieni il ritmo.</em></h2></div><p>Running Team riunisce in un’unica piattaforma il lavoro quotidiano di chi organizza e l’esperienza di chi fa parte della squadra.</p></div>
+        <div className="rt-feature-grid" id="vantaggi">{features.map((item) => <article className="rt-feature" key={item.number}><div className="rt-feature-top"><span>{item.number} / 04</span><b>{item.icon}</b></div><h3>{item.title}</h3><p>{item.text}</p><div className="rt-feature-line" /></article>)}</div>
+      </section>
+
+      <section className="rt-cta"><div className="rt-cta-mark">RT</div><div><div className="rt-eyebrow"><span /> SI PARTE DA QUI</div><h2>Pronti a correre<br />come <em>una squadra?</em></h2></div><Link href="/login" className="rt-primary">Entra in Running Team <span>↗</span></Link></section>
+      <footer className="rt-footer"><Link href="/" className="rt-footer-brand">RUNNING <span>TEAM</span></Link><span>Fatto per chi corre insieme.</span><Link href="/login">Area riservata ↗</Link></footer>
+    </main>
   );
 }
